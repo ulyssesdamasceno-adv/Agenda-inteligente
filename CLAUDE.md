@@ -18,7 +18,7 @@ Definidos pelo Dr. Ulysses:
 - `compromissos`: `titulo`, `data`, `hora` (HH:MM ou `""`), `local` (ou `""`)
 - `prazos`: `titulo`, `data` (o vencimento), `feito` (true/false)
 - `notas`, documento `texto`: campo `texto`
-- `agendamentos` (atendimentos dos clientes nos presídios, pedido em 22/11/2026): `nome` (do cliente), `data`, `inicio` (HH:MM), `fim` (HH:MM ou `""`), `presidio`, `situacao` (`"pago"`, `"nao_pago"` ou `"a_confirmar"`; pedido em 22/11/2026: linha verde se pago, vermelha se não pago, amarela se a confirmar) e `pago` (true só quando `situacao` é `"pago"`; agendamentos antigos têm só este campo)
+- `agendamentos` (atendimentos dos clientes nos presídios, pedido em 22/11/2026): `nome` (do cliente), `data`, `inicio` (HH:MM), `fim` (HH:MM ou `""`), `presidio`, `situacao` (`"pago"`, `"nao_pago"`, `"a_confirmar"` ou `"pro_bono"`; pedidos em 22/11/2026 e 03/12/2026: linha verde se pago, vermelha se não pago, amarela se a confirmar, azul se pro bono) e `pago` (true só quando `situacao` é `"pago"`; agendamentos antigos têm só este campo)
 
 - `presidios` (pedido em 22/11/2026): `nome`. São os presídios que o Doutor acrescentou à lista de escolha. A lista fixa, definida por ele, está em `agenda.html` (`PRESIDIOS`): CPPL 1 a CPPL 7, PACATUBA, IPPOO II, CTOC, AQUIRAZ, UPF e IMELDA
 

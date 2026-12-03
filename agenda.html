@@ -40,6 +40,10 @@
   --confirmar-bg: #fdf0b3;
   --confirmar-forte: #f0c419;
   --on-confirmar: #3a2c00;
+  --probono: #174a9c;
+  --probono-bg: #d3e3fb;
+  --probono-forte: #1e5fc4;
+  --on-probono: #ffffff;
   --cancelada: #4a5468;
   --cancelada-bg: #e3e6ec;
   --cancelada-forte: #6b7487;
@@ -53,7 +57,7 @@
     --bg: #06122b; --surface: #0c1e45; --ink: #eef2fa; --muted: #a2aec8; --line: #24376a; --line-soft: #182a55;
     --action: #d9b05c; --on-action: #081a3d; --accent-ink: #e6c477; --field: #0a1a3d; --focus: #9dbcff;
     --chip: #1b2e5e; --chip-ink: #cdd7ee; --crit: #ffa197; --crit-bg: #4a1613; --warn: #ffc874; --warn-bg: #3f2c07;
-    --ok: #7fdcaa; --ok-bg: #0f3626; --on-ok: #06122b; --pago-bg: #134a33; --devendo-bg: #5c1d19; --confirmar: #ffd95e; --confirmar-bg: #4d3f08; --confirmar-forte: #ffd95e; --on-confirmar: #2b2100; --cancelada: #aab3c5; --cancelada-bg: #252d3f; --cancelada-forte: #8a93a6; --on-cancelada: #10151f;
+    --ok: #7fdcaa; --ok-bg: #0f3626; --on-ok: #06122b; --pago-bg: #134a33; --devendo-bg: #5c1d19; --confirmar: #ffd95e; --confirmar-bg: #4d3f08; --confirmar-forte: #ffd95e; --on-confirmar: #2b2100; --probono: #9cc2ff; --probono-bg: #153a73; --probono-forte: #8bb6ff; --on-probono: #06122b; --cancelada: #aab3c5; --cancelada-bg: #252d3f; --cancelada-forte: #8a93a6; --on-cancelada: #10151f;
     --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
     color-scheme: dark;
   }
@@ -62,7 +66,7 @@
   --bg: #06122b; --surface: #0c1e45; --ink: #eef2fa; --muted: #a2aec8; --line: #24376a; --line-soft: #182a55;
   --action: #d9b05c; --on-action: #081a3d; --accent-ink: #e6c477; --field: #0a1a3d; --focus: #9dbcff;
   --chip: #1b2e5e; --chip-ink: #cdd7ee; --crit: #ffa197; --crit-bg: #4a1613; --warn: #ffc874; --warn-bg: #3f2c07;
-  --ok: #7fdcaa; --ok-bg: #0f3626; --on-ok: #06122b; --pago-bg: #134a33; --devendo-bg: #5c1d19; --confirmar: #ffd95e; --confirmar-bg: #4d3f08; --confirmar-forte: #ffd95e; --on-confirmar: #2b2100; --cancelada: #aab3c5; --cancelada-bg: #252d3f; --cancelada-forte: #8a93a6; --on-cancelada: #10151f;
+  --ok: #7fdcaa; --ok-bg: #0f3626; --on-ok: #06122b; --pago-bg: #134a33; --devendo-bg: #5c1d19; --confirmar: #ffd95e; --confirmar-bg: #4d3f08; --confirmar-forte: #ffd95e; --on-confirmar: #2b2100; --probono: #9cc2ff; --probono-bg: #153a73; --probono-forte: #8bb6ff; --on-probono: #06122b; --cancelada: #aab3c5; --cancelada-bg: #252d3f; --cancelada-forte: #8a93a6; --on-cancelada: #10151f;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
   color-scheme: dark;
 }
@@ -278,18 +282,22 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
 .row.is-faixa.pago { background: var(--pago-bg); }
 .row.is-faixa.devendo { background: var(--devendo-bg); }
 .row.is-faixa.confirmar { background: var(--confirmar-bg); }
+.row.is-faixa.probono { background: var(--probono-bg); }
 .pago .faixa { color: var(--ok); }
 .devendo .faixa { color: var(--crit); }
 .confirmar .faixa { color: var(--confirmar); }
+.probono .faixa { color: var(--probono); }
 .status { align-self: center; min-height: 36px; margin: 8px 0; padding: 0 12px; border: 0; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .pago .status { background: var(--ok); color: var(--on-ok); }
 .devendo .status { background: var(--crit); color: var(--surface); }
 .confirmar .status { background: var(--confirmar-forte); color: var(--on-confirmar); }
+.probono .status { background: var(--probono-forte); color: var(--on-probono); }
 .situacoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 12px; }
 .sit { min-height: 40px; padding: 0 14px; border: 2px solid transparent; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; }
 .sit.pago { background: var(--ok); color: var(--on-ok); }
 .sit.devendo { background: var(--crit); color: var(--surface); }
 .sit.confirmar { background: var(--confirmar-forte); color: var(--on-confirmar); }
+.sit.probono { background: var(--probono-forte); color: var(--on-probono); }
 .sit[aria-pressed="true"] { border-color: var(--ink); }
 /* Audiências: verde on-line, amarelo presencial, cinza cancelada. */
 .row.is-faixa.online { background: var(--pago-bg); }
@@ -311,6 +319,7 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
 #c-a-pago-sim:checked + span { background: var(--ok); color: var(--on-ok); }
 #c-a-pago-nao:checked + span { background: var(--crit); color: var(--surface); }
 #c-a-pago-confirmar:checked + span { background: var(--confirmar-forte); color: var(--on-confirmar); }
+#c-a-pago-probono:checked + span { background: var(--probono-forte); color: var(--on-probono); }
 .faixa { padding: 13px 8px 0 0; display: grid; gap: 1px; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
 .faixa b { font-size: 15.5px; font-weight: 700; }
 .faixa span { font-size: 12.5px; font-weight: 600; }
@@ -432,10 +441,11 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
         </div>
         <div class="field">
           <span class="rotulo" id="c-a-pago-rotulo">Situação</span>
-          <div class="seg" role="radiogroup" aria-labelledby="c-a-pago-rotulo">
+          <div class="seg seg-flex" role="radiogroup" aria-labelledby="c-a-pago-rotulo">
             <label><input type="radio" name="c-a-pago" id="c-a-pago-nao" value="nao_pago" checked><span>Não pago</span></label>
             <label><input type="radio" name="c-a-pago" id="c-a-pago-confirmar" value="a_confirmar"><span>A confirmar</span></label>
             <label><input type="radio" name="c-a-pago" id="c-a-pago-sim" value="pago"><span>Pago</span></label>
+            <label><input type="radio" name="c-a-pago" id="c-a-pago-probono" value="pro_bono"><span>Pro bono</span></label>
           </div>
         </div>
         <p class="form-aviso" id="c-a-aviso" role="status" hidden></p>
@@ -1044,14 +1054,14 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
     outros.sort(cmpTexto).forEach(por);
     return lista;
   }
-  /* Situação do agendamento: "pago" (verde), "nao_pago" (vermelho) ou "a_confirmar" (amarelo).
+  /* Situação do agendamento: "pago" (verde), "nao_pago" (vermelho), "a_confirmar" (amarelo) ou "pro_bono" (azul).
      Agendamentos antigos só têm o campo pago; ele continua sendo gravado junto, verdadeiro só quando a situação é "pago". */
-  var SITUACOES = [["pago", "Pago"], ["nao_pago", "Não pago"], ["a_confirmar", "A confirmar"]];
+  var SITUACOES = [["pago", "Pago"], ["nao_pago", "Não pago"], ["a_confirmar", "A confirmar"], ["pro_bono", "Pro bono"]];
   function lerSituacao(v) {
-    return v.situacao === "pago" || v.situacao === "nao_pago" || v.situacao === "a_confirmar" ? v.situacao : (v.pago === true ? "pago" : "nao_pago");
+    return v.situacao === "pago" || v.situacao === "nao_pago" || v.situacao === "a_confirmar" || v.situacao === "pro_bono" ? v.situacao : (v.pago === true ? "pago" : "nao_pago");
   }
-  function classeSituacao(x) { return x === "pago" ? "pago" : x === "a_confirmar" ? "confirmar" : "devendo"; }
-  function rotuloSituacao(x) { return x === "pago" ? "Pago" : x === "a_confirmar" ? "A confirmar" : "Não pago"; }
+  function classeSituacao(x) { return x === "pago" ? "pago" : x === "a_confirmar" ? "confirmar" : x === "pro_bono" ? "probono" : "devendo"; }
+  function rotuloSituacao(x) { return x === "pago" ? "Pago" : x === "a_confirmar" ? "A confirmar" : x === "pro_bono" ? "Pro bono" : "Não pago"; }
   function listaAgendamentos() {
     var out = [];
     S.agendamentos.forEach(function (v, id) {
@@ -1210,7 +1220,7 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
     if (situacao === a.situacao) { pedirRender(); return; }
     gravar(caminho, function () { return S.db.doc(caminho).update({ situacao: situacao, pago: situacao === "pago" }); }, "Marcado como " + rotuloSituacao(situacao).toLowerCase() + ".");
   }
-  /* A linha inteira fica verde (pago), vermelha (não pago) ou amarela (a confirmar). */
+  /* A linha inteira fica verde (pago), vermelha (não pago), amarela (a confirmar) ou azul (pro bono). */
   function linhaAgendamento(a) {
     var rotulo = rotuloSituacao(a.situacao), aberto = S.escolheSituacao === a.id;
     var li = h("li", { class: "row is-faixa " + classeSituacao(a.situacao) },
@@ -1779,7 +1789,7 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
     } else if (col === "agendamentos") {
       $("c-a-nome").value = str(v.nome); escolherPresidio(v.presidio); $("c-a-data").value = P.isISO(v.data) ? v.data : "";
       $("c-a-inicio").value = horaValida(v.inicio); $("c-a-fim").value = horaValida(v.fim); $("c-a-fim").dataset.auto = "";
-      $({ pago: "c-a-pago-sim", a_confirmar: "c-a-pago-confirmar", nao_pago: "c-a-pago-nao" }[lerSituacao(v)]).checked = true;
+      $({ pago: "c-a-pago-sim", a_confirmar: "c-a-pago-confirmar", nao_pago: "c-a-pago-nao", pro_bono: "c-a-pago-probono" }[lerSituacao(v)]).checked = true;
     } else if (col === "audiencias") {
       $("c-u-nome").value = str(v.nome); $("c-u-vara").value = str(v.vara); $("c-u-data").value = P.isISO(v.data) ? v.data : "";
       $("c-u-inicio").value = horaValida(v.inicio); $("c-u-fim").value = horaValida(v.fim);
