@@ -28,7 +28,7 @@ Acrescentado pelo Claude para o cálculo de prazos (avisado ao Doutor):
 
 - `feriados`: `data`, `descricao`. São os dias sem expediente no tribunal (feriado local, ponto facultativo, suspensão de expediente).
 
-Grave sempre todos os campos do grupo, com os tipos acima. A página lê `tarefas` por `feita == false` e `feitaEm >= data`, e `prazos` por `feito == false`: um item sem esses campos não aparece. `agendamentos` é lido por `data >=` oito semanas atrás e `audiencias` por `data >=` 60 dias atrás.
+Grave sempre todos os campos do grupo, com os tipos acima. A página lê `tarefas` por `feita == false` e `feitaEm >= data`, e `prazos` por `feito == false`: um item sem esses campos não aparece. `agendamentos` é lido por `data >=` oito semanas atrás e `audiencias` por `data >=` 60 dias atrás. Na aba Presídios, a lista tem três visões: dia escolhido, semana toda e "Tudo" (pedida em 04/12/2026), que lê os 1.000 agendamentos mais recentes de qualquer data e filtra por situação: todos, pagos, não pagos, a confirmar e pro bono.
 
 ## O que o Doutor pode pedir
 
