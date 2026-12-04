@@ -187,6 +187,23 @@ button { -webkit-tap-highlight-color: transparent; }
 .note { margin: 0; padding: 10px 0 0; font-size: 14px; color: var(--muted); }
 .sub-head .n { margin-left: 6px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
 .pres-head { margin-top: 14px; }
+/* Filtros da visão "Tudo": cada um com a cor da sua situação. */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.filtro { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.filtro .n { font-weight: 700; font-variant-numeric: tabular-nums; }
+.filtro::before { content: ""; width: 10px; height: 10px; border-radius: 50%; }
+.filtro.f-todos::before { display: none; }
+.filtro.f-pago::before { background: var(--ok); }
+.filtro.f-devendo::before { background: var(--crit); }
+.filtro.f-confirmar::before { background: var(--confirmar-forte); }
+.filtro.f-probono::before { background: var(--probono-forte); }
+.filtro[aria-pressed="true"] { border-color: transparent; }
+.filtro[aria-pressed="true"]::before { display: none; }
+.filtro.f-todos[aria-pressed="true"] { background: var(--action); color: var(--on-action); }
+.filtro.f-pago[aria-pressed="true"] { background: var(--ok); color: var(--on-ok); }
+.filtro.f-devendo[aria-pressed="true"] { background: var(--crit); color: var(--surface); }
+.filtro.f-confirmar[aria-pressed="true"] { background: var(--confirmar-forte); color: var(--on-confirmar); }
+.filtro.f-probono[aria-pressed="true"] { background: var(--probono-forte); color: var(--on-probono); }
 .sub-head { margin: 18px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); font-size: 14.5px; font-weight: 700; }
 .sec-head h2 .day-tag { margin-left: 8px; letter-spacing: 0; text-transform: none; }
 
@@ -591,7 +608,9 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
       <div class="seg" id="pres-modo" role="radiogroup" aria-label="O que a lista mostra">
         <label><input type="radio" name="pres-modo" id="pres-modo-dia" value="dia" checked><span>Dia escolhido</span></label>
         <label><input type="radio" name="pres-modo" id="pres-modo-semana" value="semana"><span>Semana toda</span></label>
+        <label><input type="radio" name="pres-modo" id="pres-modo-tudo" value="tudo"><span>Tudo</span></label>
       </div>
+      <div class="filtros" id="pres-filtros" role="group" aria-label="Filtrar por situação" hidden></div>
       <div class="sec-head pres-head"><h2 id="pres-dia-titulo">Agendamentos do dia</h2></div>
       <div id="pres-dia"></div>
       <div class="actions"><button type="button" class="btn btn-primary" id="pres-novo-btn">Agendar</button></div>
@@ -862,7 +881,8 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
     atrasou: false, timerCarga: 0, lidoEm: null,
     tarefasPend: new Map(), tarefasFeitas: new Map(), compromissos: new Map(),
     prazosAbertos: new Map(), prazosFeitos: new Map(), feriados: new Map(), agendamentos: new Map(), presidios: new Map(), audiencias: new Map(),
-    semanaVista: "", diaSel: "", diaMostrado: "", presModo: "dia", presidiosChave: null,
+    semanaVista: "", diaSel: "", diaMostrado: "", presModo: "dia", presFiltro: "todos", presidiosChave: null,
+    agendTodos: new Map(), todosAssinado: false, todosAtrasou: false,
     visto: {}, confirmado: {}, erroLeitura: {},
     ocupado: new Set(), edit: null, fechando: false, confirmaPrazo: "", confirmaFeriado: "", escolheSituacao: "", escolheAud: "", varasChave: null
   };
@@ -1062,9 +1082,9 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
   }
   function classeSituacao(x) { return x === "pago" ? "pago" : x === "a_confirmar" ? "confirmar" : x === "pro_bono" ? "probono" : "devendo"; }
   function rotuloSituacao(x) { return x === "pago" ? "Pago" : x === "a_confirmar" ? "A confirmar" : x === "pro_bono" ? "Pro bono" : "Não pago"; }
-  function listaAgendamentos() {
+  function listaAgendamentos(mapa) {
     var out = [];
-    S.agendamentos.forEach(function (v, id) {
+    (mapa || S.agendamentos).forEach(function (v, id) {
       out.push({ id: id, nome: str(v.nome), data: P.isISO(v.data) ? v.data : "", inicio: horaValida(v.inicio), fim: horaValida(v.fim), presidio: nomePresidio(v.presidio), situacao: lerSituacao(v) });
     });
     return out;
@@ -1507,6 +1527,7 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
     boxS.replaceChildren(); boxD.replaceChildren();
     $("pres-novo-btn").hidden = sit !== "ok";
     $("pres-modo").hidden = sit !== "ok";
+    $("pres-filtros").hidden = true;
     $("pres-modo-" + S.presModo).checked = true;
     if (sit !== "ok") {
       S.diaMostrado = "";
@@ -1552,6 +1573,7 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
       }, h("span", null, h("strong", { text: String(nDepois) }), nDepois === 1 ? " agendamento depois desta semana" : " agendamentos depois desta semana"),
         h("span", { class: "chip", text: "ver" })) : null));
 
+    if (S.presModo === "tudo") { renderTudo(boxD, hoje); return; }
     if (S.presModo === "semana") {
       $("pres-dia-titulo").replaceChildren("Semana toda", total ? h("span", { class: "n", text: String(total) }) : "");
       if (!total) boxD.append(h("p", { class: "empty", text: "Nenhum agendamento nesta semana." }));
@@ -1593,10 +1615,58 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
       alerta("O agendamento foi gravado, mas não consegui guardar “" + nome + "” na lista de presídios. Ele continua na lista enquanto houver agendamento com esse nome.");
     });
   }
+  /* "Tudo" não fica guardado como preferência: a página sempre abre no dia ou na semana, sem filtro. */
   function definirModo(modo) {
-    S.presModo = modo === "semana" ? "semana" : "dia";
-    try { localStorage.setItem("agenda.presModo", S.presModo); } catch (e) { /* sem armazenamento, a escolha vale só nesta visita */ }
+    if (modo === "tudo" && S.presModo !== "tudo") S.presFiltro = "todos";
+    S.presModo = modo === "semana" || modo === "tudo" ? modo : "dia";
+    if (S.presModo === "tudo") assinarTodos();
+    else { try { localStorage.setItem("agenda.presModo", S.presModo); } catch (e) { /* sem armazenamento, a escolha vale só nesta visita */ } }
     pedirRender();
+  }
+  /* A visão "Tudo" lê os agendamentos de qualquer data só quando é aberta: os 1.000 mais recentes pela data. */
+  function assinarTodos() {
+    if (S.todosAssinado || !S.db) return;
+    S.todosAssinado = true;
+    assinar("agendTodos", S.db.collection("agendamentos").orderBy("data", "desc").limit(1000), mapaDe(S.agendTodos));
+    setTimeout(function () { if (!S.visto.agendTodos) { S.todosAtrasou = true; pedirRender(); } }, 10000);
+  }
+  var FILTROS = [["todos", "Todos", "todos"], ["pago", "Pagos", "pago"], ["nao_pago", "Não pagos", "devendo"], ["a_confirmar", "A confirmar", "confirmar"], ["pro_bono", "Pro bono", "probono"]];
+  function renderTudo(boxD, hoje) {
+    var boxF = $("pres-filtros"), sit = situacao(["agendTodos"]);
+    if (sit === "carregando" && S.todosAtrasou) sit = "atraso";
+    boxF.replaceChildren();
+    $("pres-novo-btn").textContent = "Agendar";
+    if (sit !== "ok") {
+      $("pres-dia-titulo").textContent = "Tudo";
+      boxD.append(avisoCarga(sit, "todos os agendamentos"));
+      return;
+    }
+    var todos = listaAgendamentos(S.agendTodos), cont = { todos: todos.length, pago: 0, nao_pago: 0, a_confirmar: 0, pro_bono: 0 };
+    todos.forEach(function (a) { cont[a.situacao]++; });
+    FILTROS.forEach(function (f) {
+      boxF.append(h("button", {
+        type: "button", class: "filtro f-" + f[2], "aria-pressed": String(S.presFiltro === f[0]),
+        onclick: function () { S.presFiltro = f[0]; pedirRender(); }
+      }, f[1], h("span", { class: "n", text: String(cont[f[0]]) })));
+    });
+    boxF.hidden = false;
+    var filtrado = S.presFiltro !== "todos";
+    var lista = filtrado ? todos.filter(function (a) { return a.situacao === S.presFiltro; }) : todos;
+    var futuros = lista.filter(function (a) { return !a.data || a.data >= hoje; });
+    var passados = lista.filter(function (a) { return a.data && a.data < hoje; });
+    $("pres-dia-titulo").replaceChildren(filtrado ? "Tudo · " + FILTROS.filter(function (f) { return f[0] === S.presFiltro; })[0][1].toLowerCase() : "Tudo", h("span", { class: "n", text: filtrado ? lista.length + " de " + todos.length : String(todos.length) }));
+    if (!lista.length) {
+      boxD.append(h("p", { class: "empty", text: filtrado ? "Nenhum agendamento com essa situação. Toque em “Todos” para ver os demais." : "Nenhum agendamento na agenda." }));
+    }
+    if (futuros.length) {
+      boxD.append(h("div", { class: "sec-head pres-head" }, h("h2", null, "De hoje em diante", h("span", { class: "n", text: String(futuros.length) }))));
+      gruposPorDia(futuros, false, linhaAgendamento).forEach(function (n) { boxD.append(n); });
+    }
+    if (passados.length) {
+      boxD.append(h("div", { class: "sec-head pres-head" }, h("h2", null, "Anteriores", h("span", { class: "n", text: String(passados.length) }))));
+      gruposPorDia(passados, true, linhaAgendamento).forEach(function (n) { boxD.append(n); });
+    }
+    if (S.agendTodos.size >= 1000) boxD.append(h("p", { class: "note", text: "Aparecem os 1.000 agendamentos mais recentes pela data." }));
   }
   function avisoConflito() {
     var el = $("c-a-aviso"), data = val("c-a-data"), ini = val("c-a-inicio").slice(0, 5), fim = val("c-a-fim").slice(0, 5), msg = "";
@@ -1622,15 +1692,15 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
     return cap(P.fmtLonga(dia)) + (dia.slice(0, 4) !== S.hoje.slice(0, 4) ? " de " + dia.slice(0, 4) : "") +
       (dia === S.hoje ? " · hoje" : dia === P.addDias(S.hoje, 1) ? " · amanhã" : "");
   }
-  /* Devolve, dia por dia, o título do dia e as linhas das audiências. */
-  function gruposDeAudiencias(lista, maisRecentePrimeiro) {
+  /* Devolve, dia por dia, o título do dia e as linhas dos itens (audiências ou agendamentos). */
+  function gruposPorDia(lista, maisRecentePrimeiro, linha) {
     var porDia = {}, nos = [], dias;
     lista.forEach(function (a) { (porDia[a.data] = porDia[a.data] || []).push(a); });
     dias = Object.keys(porDia).sort();
     if (maisRecentePrimeiro) dias.reverse();
     dias.forEach(function (dia) {
       var doDia = porDia[dia].sort(porInicio);
-      nos.push(h("h3", { class: "sub-head" }, tituloDoDia(dia), h("span", { class: "n", text: String(doDia.length) })), h("ul", { class: "rows" }, doDia.map(linhaAudiencia)));
+      nos.push(h("h3", { class: "sub-head" }, tituloDoDia(dia), h("span", { class: "n", text: String(doDia.length) })), h("ul", { class: "rows" }, doDia.map(linha)));
     });
     return nos;
   }
@@ -1645,10 +1715,10 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
     var anteriores = todas.filter(function (a) { return a.data && a.data < hoje; });
     var ativas = proximas.filter(function (a) { return a.situacao !== "cancelada"; }).length;
     if (ativas) $("aud-n").textContent = ativas;
-    if (proximas.length) gruposDeAudiencias(proximas, false).forEach(function (n) { box.append(n); });
+    if (proximas.length) gruposPorDia(proximas, false, linhaAudiencia).forEach(function (n) { box.append(n); });
     else box.append(h("p", { class: "empty", text: "Nenhuma audiência registrada de hoje em diante. Use “Registrar audiência” para lançar a primeira." }));
     $("aud-ant-n").textContent = "(" + anteriores.length + ")";
-    if (anteriores.length) gruposDeAudiencias(anteriores, true).forEach(function (n) { boxA.append(n); });
+    if (anteriores.length) gruposPorDia(anteriores, true, linhaAudiencia).forEach(function (n) { boxA.append(n); });
     else boxA.append(h("p", { class: "empty", text: "Nenhuma audiência nos últimos 60 dias." }));
   }
   /* Sugestões de vara no formulário: as varas já usadas nas audiências carregadas. */
@@ -1776,7 +1846,7 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
   function abrirEdicao(col, id) {
     var v = col === "tarefas" ? (S.tarefasPend.get(id) || S.tarefasFeitas.get(id))
       : col === "compromissos" ? S.compromissos.get(id)
-      : col === "agendamentos" ? S.agendamentos.get(id)
+      : col === "agendamentos" ? (S.agendamentos.get(id) || S.agendTodos.get(id))
       : col === "audiencias" ? S.audiencias.get(id)
       : (S.prazosAbertos.get(id) || S.prazosFeitos.get(id));
     if (!v) { alerta("Este item não está mais na agenda."); return; }
@@ -1882,8 +1952,10 @@ textarea.in { min-height: 46vh; line-height: 1.5; resize: vertical; }
       if (!editando && col === "audiencias") irPara("audiencias");
       if (col === "agendamentos") {
         if (presidioNovo) guardarPresidio(presidioNovo);
-        S.semanaVista = P.inicioSemana(dados.data) !== P.inicioSemana(S.hoje) ? P.inicioSemana(dados.data) : "";
-        S.diaSel = dados.data;
+        if (S.presModo !== "tudo") {
+          S.semanaVista = P.inicioSemana(dados.data) !== P.inicioSemana(S.hoje) ? P.inicioSemana(dados.data) : "";
+          S.diaSel = dados.data;
+        }
         if (editando) pedirRender(); else irPara("presidios");
       }
     });
