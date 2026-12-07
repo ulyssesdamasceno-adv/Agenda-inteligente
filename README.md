@@ -9,3 +9,4 @@ Código da página **Agenda Dr. Ulysses**: tarefas, compromissos, prazos process
 - `tools/prazo.js`: calcula um prazo no terminal com o mesmo código da página (`node tools/prazo.js --lista`)
 - `tests/prazos.test.js`: testes da contagem de prazos (`node tests/prazos.test.js`)
 - `CLAUDE.md`: como o Claude cuida da agenda
+- `colega/` e `tools/pacote-colega.js`: a cópia para colega, com nome e logo neutros e sem dados (`node tools/pacote-colega.js <pasta vazia>`; teste em `tests/pacote-colega.test.js`)

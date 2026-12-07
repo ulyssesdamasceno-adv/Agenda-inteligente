@@ -1,0 +1,150 @@
+AGENDA DO ESCRITÓRIO - COMO INSTALAR
+====================================
+
+
+O QUE É
+-------
+Uma agenda do dia a dia para advogado criminalista: tarefas, compromissos, prazos dos
+recursos criminais (com o cálculo do vencimento a partir da publicação), atendimentos nos
+presídios, audiências e notas.
+
+Ela é uma página privada do Claude. Abre no iPhone por um atalho na tela inicial, e você
+também anota e consulta conversando com o Claude.
+
+Esta cópia vem VAZIA, com o nome "Meu Escritório" e uma logo genérica. Você troca os dois
+no Passo 6.
+
+
+O QUE VOCÊ PRECISA
+------------------
+1. Uma conta sua do Claude em que apareça a aba "Code" (Claude Code). A agenda foi feita e
+   testada por ali.
+2. Uma conta no GitHub (github.com). A conta gratuita serve. É onde ficam guardados os
+   arquivos deste pacote, para o Claude achar as instruções da agenda em toda conversa nova.
+3. Um computador para a instalação. Leva cerca de 20 minutos. Depois, o uso é no celular.
+
+
+O QUE VEM NO PACOTE
+-------------------
+  COMO-INSTALAR.txt    este arquivo
+  CLAUDE.md            as instruções que o Claude segue para cuidar da agenda
+  agenda.html          a página
+  logo.webp            a logo genérica
+  tools e tests        o cálculo dos prazos, para o Claude usar e conferir
+
+
+PASSO 1 - GUARDAR OS ARQUIVOS NO GITHUB
+---------------------------------------
+1. No computador, extraia o pacote (botão direito no arquivo .zip e "Extrair tudo").
+2. Entre em github.com e crie a sua conta, ou faça o login.
+3. Clique no "+" no alto, à direita, e em "New repository".
+4. Em "Repository name", escreva: agenda
+5. Marque "Private" (privado).
+6. Marque "Add a README file".
+7. Clique em "Create repository".
+8. Na página que abrir, clique em "Add file" e em "Upload files".
+9. Abra a pasta do pacote, selecione TUDO o que está dentro dela (Ctrl+A) e arraste para a
+   janela do GitHub. Arraste o conteúdo da pasta, e não a pasta.
+10. Espere a lista de arquivos aparecer e clique em "Commit changes".
+
+
+PASSO 2 - LIGAR O CLAUDE AO GITHUB
+----------------------------------
+1. Abra o Claude na sua conta (aplicativo ou claude.ai) e entre na aba "Code".
+2. Quando ele pedir para conectar o GitHub, siga as telas e libere o projeto "agenda".
+3. Comece uma conversa nova escolhendo o projeto "agenda".
+
+
+PASSO 3 - PEDIR AO CLAUDE PARA PUBLICAR A AGENDA
+------------------------------------------------
+Cole esta mensagem na conversa:
+
+    Leia o arquivo CLAUDE.md deste projeto e faça a parte "Primeira vez": publique a minha
+    agenda como página privada na minha conta, em que só eu leio e gravo os dados. Depois
+    me passe o endereço da página e me ensine a criar o atalho no iPhone.
+
+Se o Claude pedir a sua permissão para publicar a página, autorize. No fim ele passa o
+endereço da página. Guarde esse endereço.
+
+
+PASSO 4 - ENTRAR NA CONTA CERTA NO IPHONE
+-----------------------------------------
+1. No iPhone, abra o Safari, fora de aba privada, e entre em https://claude.ai/login
+2. Entre com o MESMO e-mail da conta em que a agenda foi publicada.
+3. Se aparecer a pergunta "Qual é o seu nome?", pare: foi criada uma conta nova, com outro
+   e-mail. Nela a agenda aparece vazia e não grava. Saia e entre com o e-mail certo.
+4. Se entrar pelo botão da Apple, não escolha "Ocultar Meu E-mail": isso cria outra conta.
+
+
+PASSO 5 - CRIAR O ATALHO NA TELA INICIAL
+----------------------------------------
+1. No Safari, abra o endereço da agenda.
+2. Toque no botão Compartilhar (o quadrado com a seta para cima).
+3. Toque em "Adicionar à Tela de Início" e confirme.
+4. Abra a agenda pelo atalho. Se ele pedir login na primeira vez, entre ali mesmo, com o
+   mesmo e-mail.
+
+Para o atalho continuar conectado: não toque em "Sair" no claude.ai e não apague os dados
+do Safari. De tempos em tempos o Claude pode pedir o login de novo. Os dados não se perdem.
+
+Em celular Android, peça ao Claude o passo a passo do atalho. A agenda só foi testada no
+iPhone e no computador.
+
+
+PASSO 6 - DEIXAR COM A SUA CARA
+-------------------------------
+Peça ao Claude, na mesma conversa. Por exemplo:
+
+  "Troque o nome da página para Agenda Dra. Fulana."
+  "Use esta logo."  (anexe a imagem)
+  "Os feriados locais do meu tribunal são: ..."
+  "A lista de presídios é esta: ..."
+
+A lista de presídios que vem pronta é: CPPL 1 a CPPL 7, PACATUBA, IPPOO II, CTOC, AQUIRAZ,
+UPF e IMELDA. Pela própria página dá para acrescentar outros.
+
+
+COMO USAR
+---------
+Na página: o botão "Tarefas de hoje", o botão "+" para anotar e as abas Hoje, Semana,
+Prazos, Presídios, Audiências e Notas.
+
+Na conversa com o Claude:
+
+  "anota ..."       grava um item novo (pode mandar vários numa mensagem só)
+  "hoje"            prazos próximos, compromissos, tarefas e uma sugestão de ordem
+  "prazos"          prazos em aberto, do mais próximo ao mais distante
+  "semana"          os próximos 7 dias, dia por dia
+  "fechar o dia"    o que foi feito, o que ficou pendente e o que há amanhã
+
+Prazo de recurso: diga a data da publicação. O Claude mostra as opções de recurso, você
+escolhe, e ele calcula o vencimento e grava. A aba Prazos da página faz a mesma conta.
+
+
+CUIDADOS
+--------
+- CONFIRA SEMPRE O VENCIMENTO. A contagem segue o art. 798 do CPP: dias corridos, sem o dia
+  da publicação, começando no primeiro dia útil seguinte, com a suspensão de 20/12 a 20/01.
+  Ela só conhece os feriados nacionais. Carnaval, Corpus Christi e os feriados e pontos
+  facultativos do seu tribunal só entram na conta depois que você cadastrar. O cálculo é
+  uma ajuda e não dispensa a sua conferência.
+- Os dados ficam só dentro da página, na sua conta do Claude. Não há cópia em outro lugar.
+  Se a página for apagada, os dados vão junto. Nunca apague a página.
+- Só a conta dona da página lê e grava os dados. Não compartilhe a página.
+- Este pacote não traz dado de nenhum escritório. A agenda começa em branco.
+
+
+SE ALGO DER ERRADO
+------------------
+- A página abre vazia, ou aparece "A agenda recusou a gravação": ela foi aberta fora da
+  conta dona. Refaça o Passo 4. Os dados não se perderam.
+- "Os dados sumiram": quase sempre é a semana que está na tela. Na aba Presídios, toque em
+  "Tudo". Se continuar, peça ao Claude: "leia os dados da agenda e me diga o que está
+  gravado".
+- O Claude diz que não consegue publicar a página: confira se a conversa está na aba Code
+  e copie para ele a mensagem de erro.
+- O Claude não achou as instruções: no GitHub, o arquivo CLAUDE.md precisa estar na
+  primeira tela do projeto, e não dentro de uma pasta. Peça ao Claude para arrumar.
+- Sem GitHub: dá para anexar os arquivos deste pacote numa conversa da aba Code e colar a
+  mesma mensagem do Passo 3. Esse caminho não foi testado, e numa conversa nova as
+  instruções precisam ser anexadas de novo.

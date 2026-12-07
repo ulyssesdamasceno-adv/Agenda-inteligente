@@ -74,6 +74,7 @@ Regras da contagem (CPP, art. 798): dias corridos; o dia da publicação não en
 - `logo.webp`: a logo, publicada junto com a página.
 - `tools/prazo.js`: calcula um prazo no terminal com o código da página.
 - `tests/prazos.test.js`: `node tests/prazos.test.js`. Rode depois de mexer na contagem.
+- `colega/` e `tools/pacote-colega.js`: a cópia para colega (ver "Cópia para colega", abaixo). `tests/pacote-colega.test.js`: `node tests/pacote-colega.test.js`. Rode depois de mexer em `agenda.html` ou na pasta `colega/`.
 
 A página publicada é a referência. Antes de mexer em `agenda.html`, leia a página publicada (ferramenta Artifact, `action: "read"`) e compare com o arquivo do repositório; se a publicada for mais nova, parta dela, para não publicar uma versão antiga por cima.
 
@@ -92,3 +93,16 @@ Pedido do Doutor em 07/12/2026: "renomeie essa seção e faça igual como nos ou
 - A ficha e as decisões do Drive valem até a data escrita nelas. Decisões novas continuam sendo registradas neste arquivo, que vai dentro de cada cópia em `entregas/`.
 - Dados da agenda não vão para o Drive, salvo se o Doutor pedir uma cópia de segurança.
 - Se o Drive não estiver disponível na conversa, diga isso e não guarde a cópia em outro lugar.
+
+## Cópia para colega
+
+Pedido do Doutor em 07/12/2026: "faça cópia pra colega". Como o Claude entendeu e fez (confirmar com o Doutor em caso de dúvida):
+
+- É um pacote neutro, como os dos outros trabalhos dele (Sistema do Escritório e Banco de Jurisprudência): a mesma página, com o nome **Agenda Meu Escritório** e uma logo genérica ("Meu Escritório, Advocacia"), sem o nome e a logo do Doutor e **sem nenhum dado** da agenda. O nome e a logo neutros são escolha do Claude, no padrão dos outros pacotes. A lista de presídios foi igual.
+- O pacote leva `COMO-INSTALAR.txt` (o passo a passo do colega), `CLAUDE.md` (instruções neutras para o Claude do colega), `agenda.html`, `logo.webp`, `tools/prazo.js` e `tests/prazos.test.js`. Não leva este arquivo, o endereço da página do Doutor, e-mail nem o endereço deste projeto.
+- O colega instala na conta **dele** do Claude: o Claude dele publica a página, que nasce vazia. Nada liga a agenda do colega à do Doutor, e um não vê os dados do outro.
+- No repositório: a pasta `colega/` guarda `COMO-INSTALAR.txt`, `INSTRUCOES-DO-CLAUDE.md` (vira o `CLAUDE.md` do pacote; tem outro nome aqui para não ser lido como instrução deste projeto) e `logo.webp`. `tools/pacote-colega.js` monta o pacote e para se sobrar algo pessoal em qualquer arquivo ou se as instruções do colega não citarem algum grupo de dados da página.
+- Para montar: `node tools/pacote-colega.js <pasta vazia>` e, dentro dela, `zip -r -X "../Agenda Inteligente - pacote para colega.zip" .`
+- No Drive, o arquivo `Agenda Inteligente - pacote para colega.zip` fica nas duas pastas em que o Doutor guarda os pacotes dos outros trabalhos: **CÓPIA DO PROGRAMA DE GESTÃO DE SISTEMA PARA COLEGA** (em Meu Drive) e **CÓPIA DO PROGRAMA DE GESTÃO DE SISTEMA**. Ache as pastas pelo nome. Não mexa nos outros arquivos delas.
+- Quem entrega o pacote ao colega é o Doutor. O Claude não envia nem compartilha.
+- Depois de publicar uma versão nova da página, atualize `colega/INSTRUCOES-DO-CLAUDE.md` e `colega/COMO-INSTALAR.txt` no que mudou, rode os testes, monte o pacote de novo e troque o arquivo nas duas pastas do Drive: grave o novo e depois apague o antigo, que o próprio Claude gravou. Avise na mesma linha em que avisa que juntou. Escolha do Claude, avisada ao Doutor: é como o pacote do Sistema do Escritório é mantido, e sem isso o colega receberia uma versão velha.
