@@ -83,7 +83,7 @@ Para republicar: ferramenta Artifact com a `url` da página, `file_path: agenda.
 
 Pedido do Doutor em 07/12/2026: "renomeie essa seção e faça igual como nos outros trabalhos lá no driver, bem como faça os ajustes se for necessário no hub". Como o Claude entendeu e fez (confirmar com o Doutor em caso de dúvida):
 
-- A conversa passou a se chamar **Agenda Inteligente - CLAUDE CODE - ULYSSES**, o nome da pasta deste trabalho no Google Drive do Doutor (em Computadores, dentro de Documents). "Hub" foi entendido como o GitHub.
+- A conversa passou a se chamar **Agenda Inteligente - CLAUDE CODE - ULYSSES**, o nome da pasta deste trabalho no Google Drive do Doutor (em Computadores, ao lado das pastas dos outros trabalhos). "Hub" foi entendido como o GitHub.
 - A pasta segue o padrão dos outros trabalhos dele: `CLAUDE.md`, `COMO-RESTAURAR.md`, `material/` (a logo que o Doutor enviou; nunca alterar), `referencias/` (a tabela dos prazos que a página usa), `entregas/` (cópias do código) e `guia/` (`ficha-da-agenda.md` e `decisoes.md`). Ache a pasta pelo nome, com a busca do Drive.
 - As instruções que valem são as deste arquivo. O `CLAUDE.md` da pasta do Drive é uma cópia e diz isso.
 - Depois de publicar uma versão nova da página e juntar no principal, grave a cópia do código em `entregas/`, num arquivo novo chamado `AAAA-MM-DD-agenda-versao-NN.zip` (data da cópia e número da versão publicada), feito com `git archive --format=zip -o <arquivo> HEAD`. Nunca apague nem substitua uma cópia anterior. Avise na mesma linha em que avisa que juntou. Escolha do Claude, avisada ao Doutor: sem isso a cópia do Drive ficaria velha.
