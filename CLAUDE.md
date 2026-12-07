@@ -28,7 +28,7 @@ Acrescentado pelo Claude para o cálculo de prazos (avisado ao Doutor):
 
 - `feriados`: `data`, `descricao`. São os dias sem expediente no tribunal (feriado local, ponto facultativo, suspensão de expediente).
 
-Grave sempre todos os campos do grupo, com os tipos acima. A página lê `tarefas` por `feita == false` e `feitaEm >= data`, e `prazos` por `feito == false`: um item sem esses campos não aparece. `agendamentos` é lido por `data >=` oito semanas atrás e `audiencias` por `data >=` 60 dias atrás. Na aba Presídios, a lista tem três visões: dia escolhido, semana toda e "Tudo" (pedida em 04/12/2026), que lê os 1.000 agendamentos mais recentes de qualquer data e filtra por situação: todos, pagos, não pagos, a confirmar e pro bono.
+Grave sempre todos os campos do grupo, com os tipos acima. A página lê `tarefas` por `feita == false` e `feitaEm >= data`, e `prazos` por `feito == false`: um item sem esses campos não aparece. `agendamentos` é lido por `data >=` oito semanas atrás e `audiencias` por `data >=` 60 dias atrás. Na aba Presídios, a lista tem três visões: dia escolhido, semana toda e "Tudo" (pedida em 03/12/2026), que lê os 1.000 agendamentos mais recentes de qualquer data e filtra por situação: todos, pagos, não pagos, a confirmar e pro bono.
 
 ## O que o Doutor pode pedir
 
@@ -78,3 +78,16 @@ Regras da contagem (CPP, art. 798): dias corridos; o dia da publicação não en
 A página publicada é a referência. Antes de mexer em `agenda.html`, leia a página publicada (ferramenta Artifact, `action: "read"`) e compare com o arquivo do repositório; se a publicada for mais nova, parta dela, para não publicar uma versão antiga por cima.
 
 Para republicar: ferramenta Artifact com a `url` da página, `file_path: agenda.html` e `files: {"logo.webp": "logo.webp"}`. Não envie `capabilities`: assim ficam valendo as regras atuais, em que só o dono da página lê e grava os dados (`db` com `read: "owner"` e `write: "owner"` na raiz).
+
+## Pasta no Google Drive
+
+Pedido do Doutor em 07/12/2026: "renomeie essa seção e faça igual como nos outros trabalhos lá no driver, bem como faça os ajustes se for necessário no hub". Como o Claude entendeu e fez (confirmar com o Doutor em caso de dúvida):
+
+- A conversa passou a se chamar **Agenda Inteligente - CLAUDE CODE - ULYSSES**, o nome da pasta deste trabalho no Google Drive do Doutor (em Computadores, dentro de Documents). "Hub" foi entendido como o GitHub.
+- A pasta segue o padrão dos outros trabalhos dele: `CLAUDE.md`, `COMO-RESTAURAR.md`, `material/` (a logo que o Doutor enviou; nunca alterar), `referencias/` (a tabela dos prazos que a página usa), `entregas/` (cópias do código) e `guia/` (`ficha-da-agenda.md` e `decisoes.md`). Ache a pasta pelo nome, com a busca do Drive.
+- As instruções que valem são as deste arquivo. O `CLAUDE.md` da pasta do Drive é uma cópia e diz isso.
+- Depois de publicar uma versão nova da página e juntar no principal, grave a cópia do código em `entregas/`, num arquivo novo chamado `AAAA-MM-DD-agenda-versao-NN.zip` (data da cópia e número da versão publicada), feito com `git archive --format=zip -o <arquivo> HEAD`. Nunca apague nem substitua uma cópia anterior. Avise na mesma linha em que avisa que juntou. Escolha do Claude, avisada ao Doutor: sem isso a cópia do Drive ficaria velha.
+- O Drive, por aqui, só cria arquivos novos e muda o nome ou a pasta dos que o Claude criou; não troca o conteúdo de um arquivo. Se for preciso atualizar `COMO-RESTAURAR.md`, a ficha, as decisões ou o `CLAUDE.md` de lá, grave o arquivo novo com o nome de sempre e acrescente "(até AAAA-MM-DD)" ao nome do antigo. Não apague o antigo.
+- A ficha e as decisões do Drive valem até a data escrita nelas. Decisões novas continuam sendo registradas neste arquivo, que vai dentro de cada cópia em `entregas/`.
+- Dados da agenda não vão para o Drive, salvo se o Doutor pedir uma cópia de segurança.
+- Se o Drive não estiver disponível na conversa, diga isso e não guarde a cópia em outro lugar.
